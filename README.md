@@ -1,8 +1,8 @@
 # هنا القاهرة — Team 14
 
-A static, dependency-free AM-radio build log for ELEG103, SBME Department, Fall 2026.
+A static, locally bundled AM-radio build log for ELEG103, SBME Department, Fall 2026.
 
-Rawan Kotb · Bassel Mostafa · Noureldin Islam
+Noureldin Islam · Bassel Mostafa · Rawan Abdullah · Yomna Sabry
 
 ## Run locally
 
@@ -150,54 +150,9 @@ Change `--accent` near the top of `css/style.css` to recolour the site. Spacing 
 
 Relative paths support `https://<user>.github.io/<repo>/`; no rewriting, build action, or framework is necessary. Repository: https://github.com/Noureldin-Islam-2006/DIY_Radio. Enable Pages in repository Settings after uploading.
 
-## Fill the remaining gaps, in order
 
-1. **Confirm the prediction inputs:** the submitted 249.43 µH needs reconciliation with the confirmed 60 mm diameter and the actual axial winding length. Tables 4–6 and all six detector points have been entered; confirm the measurement setup; grader sign-off has been confirmed.
-2. **Evidence:** generator models/ranges, probe settings, scope channel mapping, actual fixes, and M1 sign-off/status.
-3. **Media:** coil and detector close-ups, a verified resonance screenshot, the tuning video, and meaningful descriptions/captions for the existing videos.
-4. **Publishing:** GitHub repository URL and the last-updated date. Update social metadata if you rename the project.
-5. **Future milestones:** leave M2 and M3 as Soon until their work begins.
+## Completed receiver
 
-## Section navigation and motion
+All four chapters are complete. Add measurements in the readings arrays in js/content.js. Enter four local image paths in project.portraits in member order to replace the initials. Demo media and the KiCad attempt live in assets/final.
 
-A fixed left sidebar at desktop widths follows the active milestone. On smaller screens it becomes a horizontal section menu. Links scroll to headings without replacing the milestone hash. Section highlighting follows scrolling. Subtle entrance and card-hover animations respect prefers-reduced-motion.
-
-
-## Interactive 3D workbench
-
-M1 now includes a dependency-free WebGL assembly with orbit/zoom controls, animated component separation, and eight selectable component illustrations. Use the hero's **Explore the circuit in 3D** button or the section sidebar. Mouse/touch dragging rotates the model; keyboard arrows rotate, +/- zoom, and Home resets the camera. Native WebGL must be enabled for the 3D view; an actual bench photo is the fallback. The descriptions and tuning experiment remain ordinary accessible HTML.
-
-The tuning experiment calculates resonance from nominal coil dimensions. Its optional sound is a quiet synthesized tone, not live radio. Sound stops when the experiment leaves the viewport, a milestone changes, or the page becomes hidden. All illustrations, model limitations, and the teaching-model assumptions are labelled. The results now include the measurements from LAB2solvedpartB.pdf. Illustrative signal animations remain separate from those measurements.
-
-- `js/content.js`: workbench descriptions and component catalogue.
-- `js/circuit-model.js`: original mesh geometry and resonance functions.
-- `js/workbench.js`: native WebGL renderer, controls, and tuning experiment.
-- `css/workbench.css`: responsive workbench styles.
-- `assets/components/`: eight transparent PNG illustrations and the complete generation prompts.
-- `assets/m1/radio-assembly.glb`: downloadable 3D assembly with named meshes, vertex colours, and metre units.
-- `DESIGN-NOTES.md`: reference review, research links, implementation choices, and future ideas.
-
-The PNGs were produced with the built-in image generator from the team's own photos. The 3D model was authored from the visual references and nominal specifications; it is not an automatic photo-to-mesh conversion or precision scan. It shows illustrative placement, not exact breadboard connections. Follow the circuit schematic for wiring.
-
-The website still runs by opening `index.html`: no npm, React, CDN, or build step. Only if you edit geometry and want to regenerate the downloadable GLB, the optional authoring command is `node tools/export-model.cjs`. The viewer uses the geometry source directly, so editing it does not require an export to preview changes.
-# Latest design revision
-
-The photographic opening uses `project.hero` and `project.exhibit` in `js/content.js`. The five-stage signal explorer uses `signalStory`; its waveforms are illustrations, not measured data. The workbench tuning experiment is a separate calculated demonstration. `css/experience.css` controls the editorial composition and `js/experience.js` adds the opening and signal interactions.
-
-The reusable design skill is included at `skills/atmospheric-vanilla-web/SKILL.md`, with reference observations alongside it. The personal installed copy can be invoked as `$atmospheric-vanilla-web`. No external reference assets or source code are bundled.
-
-Select any component to move the camera into an isolated close-up and read its role and connections. Uncheck **Zoom into selected component** to keep the assembled view while reading descriptions. **Whole circuit** returns to the assembly. Motion respects reduced-motion preferences.
-
-For accurate replacement geometry, follow [the model capture guide](MODEL-CAPTURE-GUIDE.md). Current geometry and generated illustrations remain approximate.
-
-
-
-## Updated bench assembly
-
-Click a visible 3D component or its button to focus it automatically. Drag to orbit, scroll over the canvas to zoom, and use Whole circuit to return. Keyboard arrows, +/- and Home remain available. The focus checkbox has been removed.
-
-The assembly uses a shared 60 mm PVC former with a 75-turn, 29 mm-wide receiver winding and a separate five-turn generator winding. There are four winding leads. The illustrated 24 mm gap and overall pipe height remain approximate. The generator replaces the ESP32 in the model; the ESP32 remains in the historical journey. The supplied GFG-8020H and SDS1102 links guide the instrument shapes, and supplied component photos guide their packages. This is a visual reconstruction, not a dimensionally certified CAD model or breadboard wiring plan.
-
-
-## M2 build plan
-M2 follows LAB3.pdf Part B. Its interactive workbench reuses M1 shapes and adds provisional amplifier components. Select a numbered build step to focus its component. Measurements and sign-off are pending. New component photos will refine the package shapes. Export either model with `node tools/export-model.cjs m1` or `node tools/export-model.cjs m2`; this optional authoring command is not needed to run the site.
+The home viewer in js/radio.js uses locally bundled Three.js r160 (see js/three-LICENSE.txt). Drag to rotate, use the wheel to zoom, click the shell to open the bench and select a board to inspect its parts. The views reconstruct the chair test and the printed exterior separately. Positions, sticker art and wiring are approximate. Do not use the model as a wiring diagram. The earlier M1 WebGL workbench remains in chapter one. The display font is Barlow Condensed under the license in assets/display-license.txt.

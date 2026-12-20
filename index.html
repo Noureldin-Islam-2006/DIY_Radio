@@ -5,33 +5,36 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>هنا القاهرة — Team 14's AM Radio Build</title>
-  <meta name="description" content="Three students, one AM radio. Follow Team 14's tuner and detector build, experiments, fixes, and measurements for ELEG103 at SBME, Fall 2026.">
+  <meta name="description" content="Explore Team 14’s working AM receiver in 3D, from the first coil to the audio amplifier, signal meter and printed enclosure.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="هنا القاهرة — An AM radio, one milestone at a time">
   <meta property="og:description" content="Team 14's field notes: copper wire, a tuning capacitor, an ESP32 detour, and the journey toward sound.">
-  <meta property="og:image" content="assets/m1/setup.jpg">
-  <meta property="og:image:alt" content="Our hand-wound copper coil and breadboard radio circuit on the bench">
+  <meta property="og:image" content="assets/final/bench.jpeg">
+  <meta property="og:image:alt" content="Our three connected dot boards and tuning coil">
   <link rel="icon" href="assets/favicon.svg?v=20261109b" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=20261115-m2b">
-  <link rel="stylesheet" href="css/workbench.css?v=20261115-m2b">
-  <link rel="stylesheet" href="css/experience.css?v=20261115-m2b">
+  <link rel="stylesheet" href="css/style.css?v=radio4a">
+  <link rel="stylesheet" href="css/workbench.css?v=radio4a">
+  <link rel="stylesheet" href="css/experience.css?v=radio4a">
+  <link rel="stylesheet" href="css/radio.css?v=radio4a">
   <script>
     try {
       const saved = localStorage.getItem('radio-theme');
       if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
     } catch (_) { /* System preference still works when storage is unavailable. */ }
   </script>
-  <script src="js/content.js?v=20261115-m2b" defer></script>
-  <script src="js/script.js?v=20261115-m2b" defer></script>
-  <script src="js/circuit-model.js?v=20261115-m2b" defer></script>
-  <script src="js/workbench.js?v=20261115-m2b" defer></script>
-  <script src="js/experience.js?v=20261115-m2b" defer></script>
+  <script src="js/content.js?v=radio4a" defer></script>
+  <script src="js/script.js?v=radio4a" defer></script>
+  <script src="js/circuit-model.js?v=radio4a" defer></script>
+  <script src="js/workbench.js?v=radio4a" defer></script>
+  <script src="js/experience.js?v=radio4a" defer></script>
+  <script defer src="js/three.min.js"></script>
+  <script defer src="js/radio.js?v=radio4a"></script>
 </head>
 <body>
   <a class="skip-link" href="#milestones">Skip to the build log</a>
   <div id="site"></div>
-  <noscript><main class="wrap"><h1 lang="ar" dir="rtl">هنا القاهرة</h1><p>Team 14's AM radio build log needs JavaScript to display its milestones. Enable JavaScript, or read the content in js/content.js?v=20261115-m2b.</p></main></noscript>
+  <noscript><main class="wrap"><h1 lang="ar" dir="rtl">هنا القاهرة</h1><p>Team 14's AM radio build log needs JavaScript to display its milestones. Enable JavaScript, or read the content in js/content.js?v=radio4a.</p></main></noscript>
   <dialog id="lightbox" aria-labelledby="lightbox-caption">
     <div class="lightbox-tools">
       <button type="button" id="lightbox-prev" aria-label="Previous image">←</button>

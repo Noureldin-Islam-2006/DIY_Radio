@@ -5,28 +5,34 @@ window.RADIO_CONTENT = {
   // Identity, dates, repository, and the opening story. Replace repo with your HTTPS URL.
   project: {
     name: 'هنا القاهرة', transliteration: 'HUNA AL-QAHIRA', team: '14',
-    tagline: 'Making the invisible audible.',
-    // Opening exhibit: the real bench photo, a short headline and two routes into the build.
-    exhibit: { kicker: 'COPPER. CURIOSITY. CAIRO.', headline: 'A small circuit. An invisible world.', detail: '75 turns / 3 students / 1 radio', action: 'Explore the circuit', signalLink: 'Follow the signal' },
-    intro: 'A medium-wave AM radio built by Team 14 for ELEG103 Analog and Digital Electronics. This guide documents the circuit design, assembly, testing and measured results for each milestone, starting with the tuner and envelope detector.',
-    members: ['Rawan Kotb', 'Bassel Mostafa', 'Noureldin Islam'],
+    exhibit: {demo:'assets/final/3.mp4'},
+    intro: 'A medium-wave AM receiver built by four electronics students in Cairo. Explore the circuits, hear the radio and see how we put it together.',
+    portraits: [], // Relative image paths in member order.
+    members: ['Noureldin Islam', 'Bassel Mostafa', 'Rawan Abdullah', 'Yomna Sabry'],
+    views: [
+      ['Enclosure','3D-printed shell','Diagonal vents, a perforated speaker panel and a narrow window. Drag to rotate the case.'],
+      ['All boards','The chair test','M4 on the left, M3 in the middle and M2 on the right. Select a board to inspect it.'],
+      ['M2 · RF','RF amplifier','Two transistor stages boost the tuned carrier. The detector sends audio to M3 and LEVEL to M4.'],
+      ['M3 · Audio','Audio amplifier','The volume control feeds the LM386 on the small green board. Its output drives the speaker.'],
+      ['M4 · Meter','Signal meter','The reference stays on. Four more LEDs show the detector level as we tune.']
+    ],
     department: 'SBME Department', course: 'ELEG103 · Analog and Digital Electronics',
-    term: 'Fall 2026', date: '2026-11-15', dateLabel: '15 November 2026',
+    term: 'Fall 2026', date: '2026-12-21', dateLabel: 'December 2026',
     repo: 'https://github.com/Noureldin-Islam-2006/DIY_Radio', source: 'LAB2.pdf', capacitorGuide: {src:'assets/m1/variable-cap.pdf',label:'Variable capacitor pinout guide ↗'},
-    hero: { src: 'assets/m1/setup.jpg', alt: 'Hand-wound copper coil on a PVC pipe, tuning capacitor, breadboards, and oscilloscope probes on our workbench.', caption: '01 / On the bench · Our tuner and detector taking shape.' }
+    hero: { src:'assets/final/7.jpeg', alt:'Our grey printed enclosure with diagonal grille and speaker holes.' }
   },
   // Interactive signal story: illustrative shapes, not oscilloscope readings. Add stages here.
   signalStory: {
     eyebrow: 'AN INVISIBLE JOURNEY', title: 'From the air. To your ears.',
-    intro: 'Select a stage and see what changes. Two pieces belong to M1; the rest show where our radio is heading.',
+    intro: 'Select a stage and see what changes. The meter branches off at the detector.',
     controls: 'Explore the radio signal path', screenLabel: 'SIGNAL STUDY / NOT TO SCALE',
     note: 'Illustrative waveforms · not measured data', next: 'Next stage',
     stages: [
       {name:'Airwaves',status:'The starting point',wave:'air',title:'Many signals. One piece of wire.',text:'Different radio signals reach the receiver together. Our first task is to pick out a narrow band around the station we want.',waveAlt:'Illustration of several oscillations added together.'},
       {name:'Tune',status:'M1 · tank circuit',wave:'tuned',title:'Choose a frequency.',text:'The coil and capacitor exchange energy. Near resonance, the tank responds strongly; turning the capacitor changes the frequency it selects.',waveAlt:'Illustrative carrier oscillations inside a slowly changing amplitude envelope.'},
-      {name:'RF gain',status:'Later stage',wave:'gain',title:'Give the carrier a little help.',text:'A later amplifier will increase the selected radio-frequency signal before detection. This is a planned stage, not a measured result from our build.',waveAlt:'The illustrative amplitude-modulated carrier with increased amplitude.'},
-      {name:'Detect',status:'M1 · diode + RC',wave:'detected',title:'Keep the shape. Lose the carrier.',text:'The diode charges the capacitor near the peaks. The resistor lets it discharge between them, following the envelope that carries the audio.',waveAlt:'A slowly varying positive envelope without the fast carrier oscillations.'},
-      {name:'Audio + sound',status:'Later stages',wave:'audio',title:'Make the message audible.',text:'Later audio stages will amplify the recovered signal and drive an output transducer. This simplified view shows the audio variation around its average level.',waveAlt:'An illustrative low-frequency audio waveform centred around zero.'}
+      {name:'RF gain',status:'M2 · RF amplifier',wave:'gain',title:'Give the carrier a little help.',text:'Two common-emitter stages increase the carrier amplitude before detection.',waveAlt:'The illustrative amplitude-modulated carrier with increased amplitude.'},
+      {name:'Detect',status:'M2 · diode + RC',wave:'detected',title:'Keep the shape. Lose the carrier.',text:'The diode charges the capacitor near the peaks. The resistor lets it discharge between them, following the envelope that carries the audio.',waveAlt:'A slowly varying positive envelope without the fast carrier oscillations.'},
+      {name:'Audio + sound',status:'M3 · LM386',wave:'audio',title:'Make the message audible.',text:'The LM386 drives the speaker with the recovered audio. This simplified view shows the audio variation around its average level.',waveAlt:'An illustrative low-frequency audio waveform centred around zero.'}
     ]
   },
   // Interface labels can also be edited here without changing rendering logic.
@@ -34,7 +40,7 @@ window.RADIO_CONTENT = {
     sectionNav: 'In this chapter', journal: 'THE RADIO BUILD LOG', team: 'TEAM', read: 'Follow the build',
     source: 'Read the lab brief ↗', overview: 'FROM AIRWAVES TO SOUND',
     overviewTitle: 'One radio. Built in stages.',
-    overviewText: 'M1 gives us two pieces of the signal chain: select a frequency, then recover its envelope. Later stages will add the gain needed to bring weak signals to life.',
+    overviewText: 'The tuned circuit selects a station. M2 amplifies and detects it. Audio goes to M3 while the detector level feeds the M4 signal meter.',
     progress: 'Milestone progress', done: 'done', soon: 'Soon', milestones: 'Build milestones',
     objective: 'The objective', journey: 'The journey', theory: 'A little theory, a lot of meaning',
     problems: 'What got in the way', results: 'The bench notes',
@@ -52,7 +58,7 @@ window.RADIO_CONTENT = {
     chartAxisX: 'TP1 peak (mV)', chartAxisY: 'TP3 DC (mV)',
     mediaMissing: 'Awaiting a bench capture', loadEmbed: 'Load external video',
     embedNote: 'Loading connects to the video provider.',
-    footer: 'Made by hand. Documented as we go.', repository: 'GitHub repository ↗',
+    footer: 'Team 14 · Four milestones complete', repository: 'GitHub repository ↗',
     theme: 'Change colour theme', themes: ['System', 'Light', 'Dark'],
     print: 'Print this milestone', plannedNote: 'The next chapter is still on the drawing board.'
   },
@@ -86,10 +92,10 @@ window.RADIO_CONTENT = {
   chain: [
     { title: 'Airwaves', detail: 'The starting point' },
     { title: 'Tuned circuit', detail: 'M1 · Select', current: true },
-    { title: 'RF gain', detail: 'Later' },
-    { title: 'Detector', detail: 'M1 · Recover', current: true },
-    { title: 'Audio gain', detail: 'Later' },
-    { title: 'Sound', detail: 'The destination' }
+    { title: 'RF gain', detail: 'M2 · Amplify', current:true },
+    { title: 'Detector', detail: 'M2 · Recover', current: true },
+    { title: 'Audio gain', detail: 'M3 · Amplify', current:true },
+    { title: 'Sound', detail: 'M3 · Speaker' }
   ],
   // Add a milestone object to this array to add a tab, panel, and progress entry.
   // IDs must be unique, start with a letter, and contain only letters, numbers, or hyphens.
@@ -179,7 +185,7 @@ window.RADIO_CONTENT = {
         'A steady sine gives the detector a DC level; an AM wave gives it an envelope to follow.',
         'Our recorded Q is about 4.48: the bandwidth is 237.7 kHz around a 1065 kHz resonance. The detector output rises across all six readings, but these points alone do not locate the diode’s dead zone.'
       ],
-      next: { id: 'm2', text: 'M1 is signed off. For M2, keep the tank, remove its detector and add the six-turn link to the new RF amplifier.', label: 'M2 · Build plan →' },
+      next: { id: 'm2', text: 'M1 is signed off. For M2, keep the tank, remove its detector and add the six-turn link to the new RF amplifier.', label: 'M2 · RF amplifier →' },
       // Media types: image, video, youtube, drive. Embed src must be a provider embed/preview URL.
       // Missing images stay attractive: use missing:true until the file exists, then remove it.
       // Videos default to muted, never autoplay, and download only on playback (preload:none).
@@ -194,406 +200,62 @@ window.RADIO_CONTENT = {
         { id: 'schematic', type: 'image', src: 'assets/m1/schematic.svg', alt: 'Five-turn generator loop inductively couples to a parallel 75-turn coil and 20–280 pF capacitor at TP1. A 1N60P diode points toward TP3, with a 15 kilohm resistor and 3.3 nanofarad capacitor in parallel to ground.', caption: 'M1 test circuit · redrawn from LAB2, Figure 3. The diode band faces TP3.' },
       ]
     },
-    // M2: planned LAB3 Part B build. Add actual observations and results after testing.
-{
-  "id": "m2",
-  "label": "M2",
-  "name": "RF amplifier",
-  "title": "Two stages before detection.",
-  "status": "Planned",
-  "summary": "LAB3 Part B · build plan prepared; assembly and measurements pending.",
-  "objective": "Amplify the tuned RF signal using two 2N3904 stages, then recover its envelope with a new 1N4148 detector. Keep M1’s tank, remove its detector, and connect the amplifier through a six-turn link winding.",
-  "journey": [
+    // M2. Keep the PCB attempt distinct from the working dot board.
     {
-      "title": "Prepare the circuit and predictions",
-      "text": "Use LAB3 Part B, Figure 3. Calculate the two transistor bias points with β = 100, VBE = 0.7 V and an estimated 3.9 V rail. Simulate DC and AC from 300 kHz to 3 MHz in Qucs; include the 220 Ω supply resistor, 10 kΩ / 10 Ω input divider and 15 pF probe load at TP2. Record predicted gain at 531 kHz, 1 MHz and 1.6 MHz."
+      id:'m2', label:'M2', name:'RF amplifier', title:'Two stages of RF gain', status:'Done', view:2,
+      summary:'Our first pair of dot boards failed. So did the two PCBs we printed next.',
+      objective:'Amplify a weak station before detection. The tuned circuit feeds two 2N3904 stages through a link winding. A 1N4148 takes the envelope from the second collector.',
+      specs:[{value:'9 × 15',unit:'cm',label:'Brown dot board'},{value:4.5,unit:'V',label:'Nominal supply · three cells'},{value:2,unit:'',label:'Common-emitter stages'}],
+      journey:[
+        {title:'Start with a pair of boards',text:'We soldered the RF circuit on a long dot board and the audio circuit on a smaller one. The pair didn’t work. We decided to draw the connections in KiCad and have both boards printed.',media:'layout'},
+        {title:'Follow the carrier',text:'The 1 kΩ gain control feeds Q1 through 10 nF. Each transistor uses a 2 kΩ collector load and 100 kΩ collector-to-base bias. A second 10 nF capacitor couples Q1 to Q2. TP2 is where we look for the amplified carrier.',media:'render',note:'The green board here is a KiCad render from our second attempt.'},
+        {title:'Go back to the soldering iron',text:'When the printed pair also failed, we bought a new soldering iron, fresh components and two more dot boards. We rebuilt both circuits. The long brown board on the right is the RF board that finally worked.',media:'bench'}
+      ],
+      theory:[{title:'Two outputs from one detector',text:'The diode charges 3.3 nF across 15 kΩ. LEVEL keeps the DC component for the meter. A 1 µF capacitor couples the audio variation to OUT.'},{title:'Keep input and output apart',text:'A little signal leaking from TP2 into the input can feed back through both gain stages. Keep these leads short and separated. Check TP2 with no input before adding the tank.'}],
+      problems:[{problem:'Neither of the first two builds worked.',why:'We changed several things together, so we couldn’t isolate a single fault.',solution:'We rebuilt the RF and audio sections with fresh parts on new dot boards.'}],
+      results:{note:'The rebuilt board supplied both the speaker circuit and the signal meter. LAB3 readings are still missing.',readings:['Current, rail, VC1, TP2 and TP3 at rest','Gain at 531 kHz, 1 MHz and 1.6 MHz','1 MHz detector sweep · IN, TP2 and TP3 rise','Test-loop distance at a 20 mV rise'].map(k=>[k,'[[TBD]]'])},
+      learned:['Changing the board layout alone didn’t fix the receiver. On a repeat build we would record the DC voltages before connecting the next stage.'],
+      media:[photo('layout','rf-layout','Our first RF PCB layout in KiCad.'),photo('render','rf','The printed-board design with its two transistor stages.'),photo('top','rf-top','Top view of the M2 design.'),photo('bench','bench','The working build on a chair. The RF board sits beside the three-cell holder.'),clip('9','Connecting the boards and battery pack during a night test.')],
+      next:{id:'m3',label:'M3 · Audio →',text:'The detector gives us a voltage. The speaker needs current.'}
     },
+    // M3. Use the recorded test and enter actual station names when confirmed.
     {
-      "title": "Lay out the RF board",
-      "text": "Arrange IN and the gain pot, Q1, Q2, then the detector and OUT. Keep Q1’s base at least ten breadboard rows from Q2’s collector. Keep leads short and flat, bridge split supply rails if necessary, and keep output wiring away from the input."
+      id:'m3',label:'M3',name:'Audio',title:'Driving the speaker',status:'Done',view:3,
+      summary:'The smallest board in the receiver connects the detector to the speaker.',
+      objective:'Take the audio from M2 OUT, adjust its volume and supply enough current to move an 8 Ω speaker.',
+      specs:[{value:'9 × 7',unit:'cm',label:'Green dot board'},{value:'LM386',unit:'',label:'Audio power amplifier'},{value:6,unit:'V',label:'Nominal supply · four cells'}],
+      journey:[
+        {title:'Trace the audio path',text:'Our printed design takes OUT to a 10 kΩ volume control. A 10 kΩ resistor and 2.2 nF capacitor filter the input before the LM386. The 10 µF capacitor between pins 1 and 8 sets the high-gain configuration.',media:'layout'},
+        {title:'Build the output stage',text:'The layout shows the output choke and a 220 µF coupling capacitor before the speaker. We kept the small green dot board from the successful rebuild. Look for the metal volume shaft and the tall black capacitors.',media:'boards'},
+        {title:'Put the speaker beside the boards',text:'With the boards spread across a wooden chair, we could turn the tuner and listen at the little black speaker. The camera moves right up to the cone in this clip.',media:'2'}
+      ],
+      theory:[{title:'Two battery packs',text:'Share ground and connect M2 OUT to the audio input on the OUT header position. Keep the three-cell and four-cell positive rails separate. The audio board also supplies the meter.'}],
+      problems:[{problem:'The printed audio board was part of the second unsuccessful build.',why:'We never isolated a fault specific to the amplifier.',solution:'The new 9 × 7 cm board worked with the rebuilt RF stage. We kept that pair together.'}],
+      results:{note:'We heard the receiver through its own speaker.',readings:['Soldered RF bias versus breadboard','Audio gain at 1 kHz · V/V and dB','Stations, tuning and volume settings'].map(k=>[k,'[[TBD]]'])},
+      learned:['The audio and RF boards need a shared signal reference even though their battery packs have different voltages.'],
+      media:[photo('layout','audio-layout','The M3 PCB layout with the LM386 in the middle.'),photo('render','audio','The planned amplifier socket, choke and output capacitor.'),photo('top','audio-top','Top view of the audio PCB design.'),photo('boards','5','The final green audio board between the two larger boards.'),clip('2','From all three working boards to the loudspeaker.')],
+      next:{id:'m4',label:'M4 · Meter →',text:'We could hear the station. We still had a spare signal at LEVEL.'}
     },
+    // M4. Thresholds are measured quantities, separate from the lab design.
     {
-      "title": "Build the protected supply",
-      "text": "Feed three AA cells (4.5 V) through the 1N5819 and 220 Ω resistor. Place 10 µF and 100 nF bypass capacitors across the internal rail and ground. Check diode orientation, electrolytic polarity and continuity before power. For bench power, use 4.5 V with a current limit of about 20 mA."
-    },
-    {
-      "title": "Add the first gain stage",
-      "text": "Connect the 1 kΩ pot across IN and ground; its wiper feeds Q1’s base through 10 nF. Q1 is a 2N3904 with grounded emitter, 2 kΩ collector load and 100 kΩ collector-to-base feedback resistor. Verify the actual transistor pinout before insertion."
-    },
-    {
-      "title": "Add the second gain stage",
-      "text": "Couple Q1’s collector through another 10 nF capacitor to Q2’s base. Q2 uses the same 2 kΩ load, 100 kΩ feedback resistor and grounded emitter. Its collector is TP2."
-    },
-    {
-      "title": "Build the new detector and output",
-      "text": "Connect a 1N4148 from TP2 to TP3, with its band toward TP3. Connect 15 kΩ and 3.3 nF in parallel from TP3 to ground. TP3 is LEVEL; take OUT through 1 µF. Keep IN, OUT, LEVEL, V+ and GND on separate rows; headers wait until M3."
-    },
-    {
-      "title": "Test the board before connecting the tank",
-      "text": "Disconnect the six-turn link for bench tests. Drive IN through 10 kΩ, with 10 Ω from IN to ground (input approximately source / 1001). Keep the generator at or below 1 V. Check DC bias and supply current, then sweep the pot with the generator output off to check for oscillation. With the pot at maximum, measure gain at 1 MHz using 0.1 V source, then at 531 kHz and 1.6 MHz; use a ×10 probe and ×10 scope setting at TP2."
-    },
-    {
-      "title": "Measure detection and clipping",
-      "text": "At 1 MHz, use source amplitudes 0.05, 0.1, 0.2, 0.3, 0.5 and 1 V. Record TP2 amplitude and TP3 rise above its no-signal baseline, stating the amplitude convention. At 1 V, check clipping and lower the pot until the waveform peaks are rounded. Record the setting."
-    },
-    {
-      "title": "Reconnect the tuner through six turns",
-      "text": "Remove M1’s detector from the tank. Wind six turns of insulated wire over the ground end of the 75-turn winding, in the same direction; twist the link leads to IN and GND. Keep the amplifier at least 15 cm from the tank, with its output end farthest away. Check stability again through the full pot range."
-    },
-    {
-      "title": "Run the coupled-loop test",
-      "text": "For this M2 test, move the generator’s separate five-turn loop about 10 cm away on the tank axis. Drive it at 0.1 V, tune for maximum TP3 and reduce gain if clipping occurs. With the pot fully up, increase distance until TP3 rises about 10 mV above baseline. Record the distance. Broadcast reception near a window is optional, not the sign-off requirement."
-    }
-  ],
-  "problems": [],
-  "results": {
-    "note": "Not measured yet. After the build we will add Table 4 (DC operating points), Table 5 (RF gain), Table 6 (detector response above baseline), and Table 7 (coupled-loop distance). Simulation, clipping observations and sign-off are also pending."
-  },
-  "learned": [
-    "Build observations will be added after assembly and testing."
-  ],
-  "next": {
-    "id": "m3",
-    "text": "Complete the LAB3 measurements and checkpoint before moving to the next stage.",
-    "label": "M3 · Coming soon →"
-  },
-  "media": [
-    {
-      "id": "schematic",
-      "type": "image",
-      "src": "assets/m2/lab3-circuit.png",
-      "alt": "LAB3 Part B Figure 3: two-stage transistor RF amplifier, supply protection and envelope detector.",
-      "caption": "Planning reference: LAB3 Part B, Figure 3. Component values are starting points; record any changes and why."
-    }
-  ],
-  "workbench": {
-    "title": "Plan the RF amplifier.",
-    "eyebrow": "M2 / PLANNED ASSEMBLY",
-    "intro": "Explore the planned circuit, then select a build step to inspect its main component. The board is shown in the coupled-loop test arrangement.",
-    "modelNote": "Provisional educational assembly based on LAB3 Figure 3, not a verified breadboard wiring map. New packages and lead routes are approximate; the separate input-divider test fixture is not shown.",
-    "imageNote": "New component appearances are provisional until bench photographs are available.",
-    "cameraDistance": 850,
-    "cameraCenter": [
-      70,
-      30,
-      -30
-    ],
-    "parts": [
-      {
-        "id": "coil",
-        "short": "Tank coil",
-        "name": "Tank coil",
-        "value": "75 turns · 249.43 µH",
-        "role": "Reuses the M1 tuned circuit; its original detector is removed.",
-        "connection": "Across TP1 and ground, alongside the tuning capacitor.",
-        "detail": "Provisional component shape and illustrative placement. Follow LAB3 Figure 3 for wiring and verify the physical part pinout.",
-        "image": "assets/m2/placeholder.svg"
-      },
-      {
-        "id": "tuning-capacitor",
-        "short": "Tuning capacitor",
-        "name": "Tuning capacitor",
-        "value": "20–280 pF",
-        "role": "Selects the received frequency with the tank coil.",
-        "connection": "Across the 75-turn coil.",
-        "detail": "Provisional component shape and illustrative placement. Follow LAB3 Figure 3 for wiring and verify the physical part pinout.",
-        "image": "assets/m2/placeholder.svg"
-      },
-      {
-        "id": "link",
-        "short": "Input link",
-        "name": "Input link",
-        "value": "6 turns",
-        "role": "Couples the tank to the amplifier without a direct signal connection.",
-        "connection": "Same winding direction, over the ground end of the main winding; twisted leads to IN and GND.",
-        "detail": "Provisional component shape and illustrative placement. Follow LAB3 Figure 3 for wiring and verify the physical part pinout.",
-        "image": "assets/m2/placeholder.svg"
-      },
-      {
-        "id": "test-loop",
-        "short": "Generator loop",
-        "name": "Generator loop",
-        "value": "5 turns",
-        "role": "Provides the test field, separate from the six-turn input link.",
-        "connection": "To generator output and return; moved off the PVC for M2 distance testing.",
-        "detail": "Provisional component shape and illustrative placement. Follow LAB3 Figure 3 for wiring and verify the physical part pinout.",
-        "image": "assets/m2/placeholder.svg"
-      },
-      {
-        "id": "breadboard",
-        "short": "RF board",
-        "name": "RF board",
-        "value": "Board 1′",
-        "role": "Holds the two RF stages and the new detector.",
-        "connection": "At least 15 cm from the tank; input nearest the tank.",
-        "detail": "Provisional component shape and illustrative placement. Follow LAB3 Figure 3 for wiring and verify the physical part pinout.",
-        "image": "assets/m2/placeholder.svg"
-      },
-      {
-        "id": "generator",
-        "short": "Function generator",
-        "name": "Function generator",
-        "value": "GFG-8020H",
-        "role": "Supplies the bench test signal.",
-        "connection": "Via the 10 kΩ / 10 Ω divider for standalone tests, or the five-turn loop for coupled tests.",
-        "detail": "Provisional component shape and illustrative placement. Follow LAB3 Figure 3 for wiring and verify the physical part pinout.",
-        "image": "assets/m2/placeholder.svg"
-      },
-      {
-        "id": "oscilloscope",
-        "short": "Oscilloscope",
-        "name": "Oscilloscope",
-        "value": "×10 at TP2",
-        "role": "Checks gain, waveform shape and unwanted oscillation.",
-        "connection": "Probe tip to TP2; ground to circuit ground.",
-        "detail": "Provisional component shape and illustrative placement. Follow LAB3 Figure 3 for wiring and verify the physical part pinout.",
-        "image": "assets/m2/placeholder.svg"
-      },
-      {
-        "id": "pot",
-        "short": "Gain control",
-        "name": "Gain control",
-        "value": "1 kΩ",
-        "role": "Adjusts the input signal before Q1.",
-        "connection": "Across IN / GND; wiper through 10 nF to Q1 base.",
-        "detail": "Provisional component shape and illustrative placement. Follow LAB3 Figure 3 for wiring and verify the physical part pinout.",
-        "image": "assets/m2/placeholder.svg"
-      },
-      {
-        "id": "q1",
-        "short": "Q1",
-        "name": "Q1",
-        "value": "2N3904",
-        "role": "First common-emitter RF gain stage.",
-        "connection": "Emitter grounded; collector load and collector-to-base feedback.",
-        "detail": "Provisional component shape and illustrative placement. Follow LAB3 Figure 3 for wiring and verify the physical part pinout.",
-        "image": "assets/m2/placeholder.svg"
-      },
-      {
-        "id": "q2",
-        "short": "Q2",
-        "name": "Q2",
-        "value": "2N3904",
-        "role": "Second common-emitter RF gain stage.",
-        "connection": "Collector is TP2, feeding the detector.",
-        "detail": "Provisional component shape and illustrative placement. Follow LAB3 Figure 3 for wiring and verify the physical part pinout.",
-        "image": "assets/m2/placeholder.svg"
-      },
-      {
-        "id": "detector-diode",
-        "short": "Detector diode",
-        "name": "Detector diode",
-        "value": "1N4148",
-        "role": "Rectifies the amplified carrier.",
-        "connection": "Anode to TP2; band toward TP3 / LEVEL.",
-        "detail": "Provisional component shape and illustrative placement. Follow LAB3 Figure 3 for wiring and verify the physical part pinout.",
-        "image": "assets/m2/placeholder.svg"
-      },
-      {
-        "id": "detector-capacitor",
-        "short": "Detector capacitor",
-        "name": "Detector capacitor",
-        "value": "3.3 nF",
-        "role": "Smooths the rectified carrier into its envelope.",
-        "connection": "TP3 to ground, parallel with 15 kΩ.",
-        "detail": "Provisional component shape and illustrative placement. Follow LAB3 Figure 3 for wiring and verify the physical part pinout.",
-        "image": "assets/m2/placeholder.svg"
-      },
-      {
-        "id": "protection",
-        "short": "Supply protection",
-        "name": "Supply protection",
-        "value": "1N5819",
-        "role": "Protects against reversed battery polarity.",
-        "connection": "V+ to diode anode, band toward the 220 Ω resistor.",
-        "detail": "Provisional component shape and illustrative placement. Follow LAB3 Figure 3 for wiring and verify the physical part pinout.",
-        "image": "assets/m2/placeholder.svg"
-      },
-      {
-        "id": "battery",
-        "short": "Battery pack",
-        "name": "Battery pack",
-        "value": "3 × AA · 4.5 V",
-        "role": "Powers the amplifier.",
-        "connection": "Positive to V+; negative to GND.",
-        "detail": "Provisional component shape and illustrative placement. Follow LAB3 Figure 3 for wiring and verify the physical part pinout.",
-        "image": "assets/m2/placeholder.svg"
-      },
-      {
-        "id": "bulk",
-        "short": "Bulk bypass",
-        "name": "Bulk bypass",
-        "value": "10 µF",
-        "role": "Bypasses the supply rail.",
-        "connection": "Rail to ground; negative terminal to ground.",
-        "detail": "Provisional component shape and illustrative placement. Follow LAB3 Figure 3 for wiring and verify the physical part pinout.",
-        "image": "assets/m2/placeholder.svg"
-      },
-      {
-        "id": "output",
-        "short": "Output coupling",
-        "name": "Output coupling",
-        "value": "1 µF",
-        "role": "Blocks detector DC from the next stage.",
-        "connection": "LEVEL through the capacitor to OUT.",
-        "detail": "Provisional component shape and illustrative placement. Follow LAB3 Figure 3 for wiring and verify the physical part pinout.",
-        "image": "assets/m2/placeholder.svg"
-      },
-      {
-        "id": "rc1",
-        "short": "Q1 load",
-        "name": "Q1 load",
-        "value": "2 kΩ",
-        "role": "Part of the LAB3 amplifier network.",
-        "connection": "Q1 collector to rail.",
-        "detail": "Provisional component shape and illustrative placement. Follow LAB3 Figure 3 for wiring and verify the physical part pinout.",
-        "image": "assets/m2/placeholder.svg"
-      },
-      {
-        "id": "rf1",
-        "short": "Q1 feedback",
-        "name": "Q1 feedback",
-        "value": "100 kΩ",
-        "role": "Part of the LAB3 amplifier network.",
-        "connection": "Q1 collector to base.",
-        "detail": "Provisional component shape and illustrative placement. Follow LAB3 Figure 3 for wiring and verify the physical part pinout.",
-        "image": "assets/m2/placeholder.svg"
-      },
-      {
-        "id": "rc2",
-        "short": "Q2 load",
-        "name": "Q2 load",
-        "value": "2 kΩ",
-        "role": "Part of the LAB3 amplifier network.",
-        "connection": "Q2 collector to rail.",
-        "detail": "Provisional component shape and illustrative placement. Follow LAB3 Figure 3 for wiring and verify the physical part pinout.",
-        "image": "assets/m2/placeholder.svg"
-      },
-      {
-        "id": "rf2",
-        "short": "Q2 feedback",
-        "name": "Q2 feedback",
-        "value": "100 kΩ",
-        "role": "Part of the LAB3 amplifier network.",
-        "connection": "Q2 collector to base.",
-        "detail": "Provisional component shape and illustrative placement. Follow LAB3 Figure 3 for wiring and verify the physical part pinout.",
-        "image": "assets/m2/placeholder.svg"
-      },
-      {
-        "id": "supply-resistor",
-        "short": "Supply resistor",
-        "name": "Supply resistor",
-        "value": "220 Ω",
-        "role": "Part of the LAB3 amplifier network.",
-        "connection": "Protection diode to bypassed rail.",
-        "detail": "Provisional component shape and illustrative placement. Follow LAB3 Figure 3 for wiring and verify the physical part pinout.",
-        "image": "assets/m2/placeholder.svg"
-      },
-      {
-        "id": "detector-resistor",
-        "short": "Detector resistor",
-        "name": "Detector resistor",
-        "value": "15 kΩ",
-        "role": "Part of the LAB3 amplifier network.",
-        "connection": "TP3 to ground.",
-        "detail": "Provisional component shape and illustrative placement. Follow LAB3 Figure 3 for wiring and verify the physical part pinout.",
-        "image": "assets/m2/placeholder.svg"
-      },
-      {
-        "id": "cin",
-        "short": "Input coupling",
-        "name": "Input coupling",
-        "value": "10 nF",
-        "role": "Part of the LAB3 amplifier network.",
-        "connection": "Pot wiper to Q1 base.",
-        "detail": "Provisional component shape and illustrative placement. Follow LAB3 Figure 3 for wiring and verify the physical part pinout.",
-        "image": "assets/m2/placeholder.svg"
-      },
-      {
-        "id": "coupling",
-        "short": "Interstage coupling",
-        "name": "Interstage coupling",
-        "value": "10 nF",
-        "role": "Part of the LAB3 amplifier network.",
-        "connection": "Q1 collector to Q2 base.",
-        "detail": "Provisional component shape and illustrative placement. Follow LAB3 Figure 3 for wiring and verify the physical part pinout.",
-        "image": "assets/m2/placeholder.svg"
-      },
-      {
-        "id": "decouple",
-        "short": "RF bypass",
-        "name": "RF bypass",
-        "value": "100 nF",
-        "role": "Part of the LAB3 amplifier network.",
-        "connection": "Rail to ground at supply entry.",
-        "detail": "Provisional component shape and illustrative placement. Follow LAB3 Figure 3 for wiring and verify the physical part pinout.",
-        "image": "assets/m2/placeholder.svg"
-      }
-    ],
-    "steps": [
-      {
-        "title": "Prepare the circuit and predictions",
-        "text": "Use LAB3 Part B, Figure 3. Calculate the two transistor bias points with β = 100, VBE = 0.7 V and an estimated 3.9 V rail. Simulate DC and AC from 300 kHz to 3 MHz in Qucs; include the 220 Ω supply resistor, 10 kΩ / 10 Ω input divider and 15 pF probe load at TP2. Record predicted gain at 531 kHz, 1 MHz and 1.6 MHz.",
-        "part": "coil"
-      },
-      {
-        "title": "Lay out the RF board",
-        "text": "Arrange IN and the gain pot, Q1, Q2, then the detector and OUT. Keep Q1’s base at least ten breadboard rows from Q2’s collector. Keep leads short and flat, bridge split supply rails if necessary, and keep output wiring away from the input.",
-        "part": "breadboard"
-      },
-      {
-        "title": "Build the protected supply",
-        "text": "Feed three AA cells (4.5 V) through the 1N5819 and 220 Ω resistor. Place 10 µF and 100 nF bypass capacitors across the internal rail and ground. Check diode orientation, electrolytic polarity and continuity before power. For bench power, use 4.5 V with a current limit of about 20 mA.",
-        "part": "protection"
-      },
-      {
-        "title": "Add the first gain stage",
-        "text": "Connect the 1 kΩ pot across IN and ground; its wiper feeds Q1’s base through 10 nF. Q1 is a 2N3904 with grounded emitter, 2 kΩ collector load and 100 kΩ collector-to-base feedback resistor. Verify the actual transistor pinout before insertion.",
-        "part": "q1"
-      },
-      {
-        "title": "Add the second gain stage",
-        "text": "Couple Q1’s collector through another 10 nF capacitor to Q2’s base. Q2 uses the same 2 kΩ load, 100 kΩ feedback resistor and grounded emitter. Its collector is TP2.",
-        "part": "q2"
-      },
-      {
-        "title": "Build the new detector and output",
-        "text": "Connect a 1N4148 from TP2 to TP3, with its band toward TP3. Connect 15 kΩ and 3.3 nF in parallel from TP3 to ground. TP3 is LEVEL; take OUT through 1 µF. Keep IN, OUT, LEVEL, V+ and GND on separate rows; headers wait until M3.",
-        "part": "detector-diode"
-      },
-      {
-        "title": "Test the board before connecting the tank",
-        "text": "Disconnect the six-turn link for bench tests. Drive IN through 10 kΩ, with 10 Ω from IN to ground (input approximately source / 1001). Keep the generator at or below 1 V. Check DC bias and supply current, then sweep the pot with the generator output off to check for oscillation. With the pot at maximum, measure gain at 1 MHz using 0.1 V source, then at 531 kHz and 1.6 MHz; use a ×10 probe and ×10 scope setting at TP2.",
-        "part": "oscilloscope"
-      },
-      {
-        "title": "Measure detection and clipping",
-        "text": "At 1 MHz, use source amplitudes 0.05, 0.1, 0.2, 0.3, 0.5 and 1 V. Record TP2 amplitude and TP3 rise above its no-signal baseline, stating the amplitude convention. At 1 V, check clipping and lower the pot until the waveform peaks are rounded. Record the setting.",
-        "part": "pot"
-      },
-      {
-        "title": "Reconnect the tuner through six turns",
-        "text": "Remove M1’s detector from the tank. Wind six turns of insulated wire over the ground end of the 75-turn winding, in the same direction; twist the link leads to IN and GND. Keep the amplifier at least 15 cm from the tank, with its output end farthest away. Check stability again through the full pot range.",
-        "part": "link"
-      },
-      {
-        "title": "Run the coupled-loop test",
-        "text": "For this M2 test, move the generator’s separate five-turn loop about 10 cm away on the tank axis. Drive it at 0.1 V, tune for maximum TP3 and reduce gain if clipping occurs. With the pot fully up, increase distance until TP3 rises about 10 mV above baseline. Record the distance. Broadcast reception near a window is optional, not the sign-off requirement.",
-        "part": "test-loop"
-      }
-    ]
-  }
-},
-    // M3: duplicate this object for M4, change its ID/label, then fill the sections.
-    {
-      id: 'm3', label: 'M3', name: 'Coming soon', title: 'More to tune into.', status: 'Planned',
-      media: [], summary: 'Coming soon.',
-      objective: 'Coming soon.',
-      journey: [{ title: 'Coming soon.', text: 'Coming soon.' }],
-      problems: [{ problem: 'Coming soon.', why: 'Coming soon.', solution: 'Coming soon.' }],
-      results: { note: 'Coming soon.' },
-      learned: ['Coming soon.'],
-      next: { text: 'Coming soon.' },
+      id:'m4',label:'M4',name:'Signal meter',title:'Tuning by light',status:'Done',view:4,
+      summary:'Four LEDs follow the signal as we turn the tuning capacitor.',
+      objective:'Display the rise in detector voltage without loading the detector or putting the volume control in the measurement path.',
+      specs:[{value:'9 × 15',unit:'cm',label:'Brown dot board'},{value:4,unit:'',label:'Indicator LEDs'},{value:1,unit:'',label:'Red reference LED'}],
+      journey:[
+        {title:'Add the third board',text:'We stayed with dot board for M4. The LM358 buffers the detector level and subtracts an adjustable reference. The LM339 compares the result with four thresholds. This board worked.',media:'lights'},
+        {title:'Tune on the chair',text:'The meter takes LEVEL and ground from M2 and power from M3. IN and OUT stay open on the meter. Watch the lights drop and climb as we adjust the capacitor beside the rod.',media:'3'},
+        {title:'Print the enclosure',text:'We laid out the printed panels before assembly. The broad diagonal vents, the circular speaker holes and the rectangular opening are easiest to see here.',media:'parts'},
+        {title:'Close the case',text:'The screws hold the grille against the grey shell. The last clip shows the other vented end, with the speaker held outside during testing.',media:'case'}
+      ],
+      theory:[{title:'A stable zero',text:'The design uses the red LED drop as a reference. The second amplifier gives vM = 11 × LEVEL − 10 × VZ. Adjusting VZ sets the zero.'},{title:'Four thresholds',text:'A resistor ladder sets four increasing voltages. Each comparator sinks current through its LED when vM exceeds that tap. The separate red reference remains lit.'}],
+      problems:[{problem:'Volume alone is a poor guide to tuning.',why:'Changing the speaker volume changes what we hear even at the same detector level.',solution:'The meter reads LEVEL ahead of the volume control. We can see the response while tuning.'}],
+      results:{note:'The connected radio played with the meter responding to tuning.',readings:['Reference LED drop and zero range','T1 through T4','LEVEL rise for each LED','Station, LEVEL, LED count and best coil direction'].map(k=>[k,'[[TBD]]'])},
+      learned:['The fifth light is the reference. Only the other four indicate signal strength.','The meter and speaker can run together because they use different outputs of the detector.'],
+      media:[photo('lights','5','The indicator stack and separate red light by the adjustment shaft.'),clip('3','Turning the capacitor while the indicator lights change.'),clip('8','A low-light test with the wide PVC coil.'),photo('parts','4','Printed parts before assembly.'),...['6','7','8','9'].map((id,i)=>photo('shell'+id,id,['The front grille and fasteners.','Speaker perforations and grille.','The side panel and narrow opening.','Top panel and two stickers.'][i])),clip('case','Speaker test at the vented end of the printed case.')],
+      next:{text:'All four milestones are complete. Return to the enclosure to compare the working boards with the assembled radio.'}
     }
   ]
 };
+function photo(id,file,caption){return {id,type:'image',src:'assets/final/'+file+'.jpeg',alt:caption,caption};}
+function clip(id,caption){return {id,type:'video',src:'assets/final/'+id+'.mp4',poster:'assets/final/'+id+'.jpg',muted:false,caption};}
